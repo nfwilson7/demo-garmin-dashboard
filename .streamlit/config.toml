@@ -1,0 +1,19 @@
+[server]
+address = "localhost"
+showEmailPrompt = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"
+
+# Chart colors are in dashboard/look.py. If you change the background, check that the charts still stand out.
+[theme]
+base = "dark"
+primaryColor = "#1a9fd0"
+backgroundColor = "#0b1224"
+secondaryBackgroundColor = "#101a30"
+textColor = "#e8eefb"
+borderColor = "#24365c"
+baseRadius = "0.75rem"

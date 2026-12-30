@@ -1,0 +1,46 @@
+# Checks the starter on all three systems. It doesn't run in your own copy.
+name: Tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.repository == 'nfwilson7/demo-garmin-dashboard'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.12", "3.14"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Set up the way a new person would
+        run: |
+          python start.py refresh > setup.txt || true  # it reports a problem on purpose, because nothing is connected
+          cat setup.txt; grep "Nothing is connected yet" setup.txt
+      - name: Tests
+        run: |
+          PY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe
+          "$PY" -m pip install --quiet pytest
+          "$PY" -m pytest -q
+      - name: The page opens
+        run: |
+          STREAMLIT_SERVER_HEADLESS=true python start.py > page.txt 2>&1 &
+          for i in $(seq 60); do curl -sf http://localhost:8501/_stcore/health && exit 0; sleep 1; done
+          cat page.txt; exit 1
+      - name: Double-click file for Windows
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: run.bat nonsense < nul | findstr "start the dashboard"
+      - name: Double-click file for Mac
+        if: runner.os == 'macOS'
+        run: (./run.command nonsense || true) | grep "start the dashboard"
