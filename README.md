@@ -122,3 +122,7 @@ From then on, refresh only on the website. Strava can replace the sign-in when i
 - **Garmin stops updating:** the key has probably run out. Create a new one and run `start.py garmin` again.
 
 This project isn't made or endorsed by Garmin, Strava or Google. Watch measurements are estimates, not medical readings.
+
+## License
+
+[MIT](LICENSE): use it, change it and share it, as long as you keep the license notice.
