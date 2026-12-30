@@ -125,4 +125,27 @@ This project isn't made or endorsed by Garmin, Strava or Google. Watch measureme
 
 ## License
 
-[MIT](LICENSE): use it, change it and share it, as long as you keep the license notice.
+This project uses the [MIT License](LICENSE). In plain words:
+
+**You can**, for free and without asking:
+
+- use it, for yourself or in a business
+- change it however you like
+- share it, publish your own version, or sell it
+
+**You must** keep the copyright notice and the license text in any copy that includes this code or a large part of it. You don't have to publish your
+changes.
+
+**There's no warranty.** The code comes as is. If it breaks, loses data or shows a wrong number, the author isn't liable. Check anything important in
+the original app.
+
+**What the license doesn't cover:**
+
+- **Garmin, Strava and Google.** Their names, logos and data belong to them, and you agree to their terms when you connect an account. Those terms can be
+  stricter than this license, for example about business use, showing data to other people, or using it with AI. Read
+  [Strava's API policy](https://www.strava.com/legal/api_policy) and Garmin's [Personal API FAQ](https://developer.garmin.com/gc-developer-program/personal/personal-faq/)
+  before you share or sell anything that uses them.
+- **Other people's code.** The packages in `requirements.txt` have their own licenses.
+- **Your own data.** Training and health data you download isn't part of this project, and using the code gives nobody a right to it.
+
+This is a summary to help you, not legal advice. If it differs from the [LICENSE](LICENSE) file, that file counts.
