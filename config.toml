@@ -1,0 +1,15 @@
+# Your settings. Edit, save, and reload the page. Nothing in this file is secret.
+
+title = "My training"
+units = "miles"              # "miles" or "kilometers"
+history_days = 180           # how far back to download
+
+[activities]
+source = "strava"            # "strava" or "garmin". Using one keeps workouts from showing up twice.
+
+[calendar]
+days_ahead = 14
+
+[strava]
+api_base = "https://www.strava.com/api/v3"
+callback_port = 8723
