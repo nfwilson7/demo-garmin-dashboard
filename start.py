@@ -24,7 +24,7 @@ def prepare() -> None:
     wanted, installed = (ROOT / "requirements.txt").read_text(), VENV / "installed.txt"
     if PYTHON.exists() and installed.exists() and installed.read_text() == wanted:
         return
-    print("Installing what the dashboard needs. This can take a few minutes the first time...")
+    print("Installing what the dashboard needs. This can take a few minutes the first time...", flush=True)
     if not PYTHON.exists():
         subprocess.run([sys.executable, "-m", "venv", str(VENV)], check=True)
     subprocess.run([str(PYTHON), "-m", "pip", "install", "--quiet", "--disable-pip-version-check", "-r", "requirements.txt"], cwd=ROOT, check=True)

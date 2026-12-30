@@ -24,7 +24,9 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - name: Set up the way a new person would
-        run: python start.py refresh | tee setup.txt; grep "Nothing is connected yet" setup.txt
+        run: |
+          python start.py refresh > setup.txt || true  # it reports a problem on purpose, because nothing is connected
+          cat setup.txt; grep "Nothing is connected yet" setup.txt
       - name: Tests
         run: |
           PY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe
@@ -41,4 +43,4 @@ jobs:
         run: run.bat nonsense < nul | findstr "start the dashboard"
       - name: Double-click file for Mac
         if: runner.os == 'macOS'
-        run: ./run.command nonsense | grep "start the dashboard"
+        run: (./run.command nonsense || true) | grep "start the dashboard"
