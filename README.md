@@ -125,7 +125,7 @@ This project isn't made or endorsed by Garmin, Strava or Google. Watch measureme
 
 ## License
 
-This project uses the [MIT License](LICENSE). In plain words:
+This project uses the [Apache License 2.0](LICENSE). In plain words:
 
 **You can**, for free and without asking:
 
@@ -133,8 +133,18 @@ This project uses the [MIT License](LICENSE). In plain words:
 - change it however you like
 - share it, publish your own version, or sell it
 
-**You must** keep the copyright notice and the license text in any copy that includes this code or a large part of it. You don't have to publish your
-changes.
+**If you share it**, changed or not, you must:
+
+- include the [LICENSE](LICENSE) file
+- keep the copyright notices, and the credit in the [NOTICE](NOTICE) file
+- say in each file you changed that you changed it
+
+You don't have to publish your changes, and none of this applies if you only use it yourself.
+
+**Patents.** Everyone who contributes code also lets you use any patents of theirs that their contribution needs. You lose that if you sue someone claiming that
+this project infringes a patent.
+
+**Names.** The license doesn't let you use the author's name or trademarks, except to say where the code came from.
 
 **There's no warranty.** The code comes as is. If it breaks, loses data or shows a wrong number, the author isn't liable. Check anything important in
 the original app.
